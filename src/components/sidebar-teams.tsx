@@ -1,39 +1,47 @@
-type Team = { letter: string; name: string };
+import { Link } from "react-router-dom";
 
-const TEAMS: Team[] = [
-  { letter: "H", name: "Heroicons" },
-  { letter: "T", name: "Tailwind Labs" },
-  { letter: "W", name: "Workcation" },
-];
+import { useTeams } from "@/components/teams-provider";
 
-function TeamRow({ letter, name }: Team) {
+function TeamInitial({ name }: { name: string }) {
+  const letter = name.trim().charAt(0).toUpperCase() || "?";
   return (
-    <a
-      href="#"
-      onClick={(e) => e.preventDefault()}
-      className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-foreground hover:bg-accent/50 transition-colors"
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-semibold text-muted-foreground">
+      {letter}
+    </span>
+  );
+}
+
+function TeamRow({ slug, name }: { slug: string; name: string }) {
+  return (
+    <Link
+      to={`/teams/${slug}`}
+      className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-foreground transition-colors hover:bg-accent/50"
     >
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-semibold text-muted-foreground">
-        {letter}
-      </span>
-      <span>{name}</span>
-    </a>
+      <TeamInitial name={name} />
+      <span className="truncate">{name}</span>
+    </Link>
   );
 }
 
 export function SidebarTeams() {
+  const { teams } = useTeams();
+
   return (
     <div className="mt-8">
       <div className="px-3 text-xs font-semibold text-muted-foreground">
         我的团队
       </div>
-      <ul className="mt-2 space-y-0.5">
-        {TEAMS.map((team) => (
-          <li key={team.name}>
-            <TeamRow {...team} />
-          </li>
-        ))}
-      </ul>
+      {teams.length === 0 ? (
+        <p className="mt-2 px-3 text-xs text-muted-foreground">暂无团队</p>
+      ) : (
+        <ul className="mt-2 space-y-0.5">
+          {teams.map((team) => (
+            <li key={team.id}>
+              <TeamRow slug={team.slug} name={team.name} />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
