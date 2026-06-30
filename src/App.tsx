@@ -4,6 +4,7 @@ import { RequireAuth } from "@/components/require-auth";
 import HomePage from "@/pages/home";
 import LoginPage from "@/pages/login";
 import ProfilePage from "@/pages/profile";
+import TeamDetailPage from "@/pages/team-detail";
 import TeamsPage from "@/pages/teams";
 
 export default function App() {
@@ -32,6 +33,14 @@ export default function App() {
           element={
             <RequireAuth>
               <TeamsPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/teams/:teamId"
+          element={
+            <RequireAuth>
+              <TeamDetailPage />
             </RequireAuth>
           }
         />
