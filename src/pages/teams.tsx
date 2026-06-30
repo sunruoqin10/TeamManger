@@ -9,9 +9,8 @@ type StackMember = { initials: string; color: string };
 
 type TeamRow = {
   id: number;
-  title: string;
-  author: string;
-  time: string;
+  name: string;
+  meta: string;
   members: StackMember[];
 };
 
@@ -44,41 +43,11 @@ function pickMembers(seed: number, count: number): StackMember[] {
 }
 
 const ROWS: TeamRow[] = [
-  {
-    id: 1,
-    title: "Atque perspiciatis et aut ut porro voluptatem blanditiis?",
-    author: "莱斯利·亚历山大",
-    time: "2天前",
-    members: pickMembers(0, 4),
-  },
-  {
-    id: 2,
-    title: "Et ratione distinctio nesciunt recusandae vel ab?",
-    author: "迈克尔·福斯特",
-    time: "2天前",
-    members: pickMembers(2, 3),
-  },
-  {
-    id: 3,
-    title: "Blanditiis perferendis fugiat optio dolor minus ut?",
-    author: "德里斯·文森特",
-    time: "3天前",
-    members: pickMembers(1, 4),
-  },
-  {
-    id: 4,
-    title: "Voluptatum ducimus voluptatem qui in eum quasi consequatur vel?",
-    author: "林赛·沃尔顿",
-    time: "5天前",
-    members: pickMembers(3, 2),
-  },
-  {
-    id: 5,
-    title: "Perferendis cum qui inventore ut excepturi nostrum occaecati?",
-    author: "考特尼·亨利",
-    time: "5天前",
-    members: pickMembers(4, 4),
-  },
+  { id: 1, name: "Heroicons",     meta: "更新于 2天前", members: pickMembers(0, 4) },
+  { id: 2, name: "Tailwind Labs", meta: "更新于 2天前", members: pickMembers(2, 3) },
+  { id: 3, name: "Workcation",    meta: "更新于 3天前", members: pickMembers(1, 4) },
+  { id: 4, name: "Heroicons",     meta: "更新于 5天前", members: pickMembers(3, 2) },
+  { id: 5, name: "Tailwind Labs", meta: "更新于 5天前", members: pickMembers(4, 4) },
 ];
 
 function StackedAvatars({ members }: { members: StackMember[] }) {
@@ -120,11 +89,9 @@ function TeamRowItem({ row }: { row: TeamRow }) {
     <li className="flex items-center justify-between gap-6 p-4 transition-colors hover:bg-accent/30 sm:p-5">
       <div className="min-w-0 flex-1 space-y-1">
         <h3 className="truncate text-sm font-semibold text-foreground">
-          {row.title}
+          {row.name}
         </h3>
-        <p className="text-sm text-muted-foreground">
-          {row.author} · {row.time}
-        </p>
+        <p className="text-sm text-muted-foreground">{row.meta}</p>
       </div>
       <div className="flex shrink-0 items-center gap-6">
         <StackedAvatars members={row.members} />
